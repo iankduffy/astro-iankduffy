@@ -56,6 +56,8 @@ const { storageKey } = Astro.props;
 			const id = Math.random().toString(36).slice(2, 7);
 			const item = {
 				title: `${pick()} ${id}`,
+				description: `A short description for ${pick().toLowerCase()} item ${id}.`,
+				price: `£${(Math.random() * 100 + 5).toFixed(2)}`,
 				url: `/search?q=${id}`,
 				image: `https://picsum.photos/seed/${id}/300/200`,
 			};

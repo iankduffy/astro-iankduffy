@@ -16,8 +16,8 @@ const { storageKey } = Astro.props;
 	recent-search-component [data-recent-search-slider] {
 		display: grid;
 		grid-auto-flow: column;
-		/* three items visible, two gaps between them */
-		grid-auto-columns: calc((100% - 2 * var(--spacing-md)) / 3);
+		/* two cards visible, one gap between them */
+		grid-auto-columns: calc((100% - var(--spacing-md)) / 2);
 		gap: var(--spacing-md);
 		overflow-x: auto;
 		scroll-snap-type: x mandatory;
@@ -27,21 +27,69 @@ const { storageKey } = Astro.props;
 
 	recent-search-component [data-recent-search-item] {
 		scroll-snap-align: start;
-		display: block;
-		color: inherit;
+		display: grid;
+		grid-template-columns: 40% 1fr;
+		gap: var(--spacing-sm);
+		align-items: stretch;
+		padding: var(--spacing-sm);
+		border: 1px solid var(--brand-300);
+		border-radius: 8px;
+		/* background: var(--brand-100); */
+		color: #2d2d2d;
 		text-decoration: none;
+		overflow: hidden;
+		transition: box-shadow 0.2s ease-in-out;
+		max-height: 200px;
+		background: #eee;
+		/* color:  */
+	}
+
+	recent-search-component [data-recent-search-item]:hover,
+	recent-search-component [data-recent-search-item]:focus-visible {
+		box-shadow: 0 4px 12px rgb(0 0 0 / 0.15);
 	}
 
 	recent-search-component [data-recent-search-item] img {
 		display: block;
 		width: 100%;
-		aspect-ratio: 3 / 2;
+		height: 100%;
+		min-height: 100px;
+		aspect-ratio: 1;
 		object-fit: cover;
+		border-radius: 4px;
+	}
+
+	recent-search-component [data-recent-search-details] {
+		display: flex;
+		flex-direction: column;
+		justify-content: start;
+		gap: var(--spacing-xxs);
+		min-width: 0;
+	}
+
+	recent-search-component [data-recent-search-title] {
+		font-weight: 600;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	recent-search-component [data-recent-search-description] {
+		font-size: 0.875rem;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	recent-search-component [data-recent-search-price] {
+		/* margin-top: auto; */
+		font-weight: 700;
 	}
 
 	@media (max-width: 768px) {
 		recent-search-component [data-recent-search-slider] {
-			grid-auto-columns: calc((100% - var(--spacing-md)) / 2);
+			grid-auto-columns: 90%;
 		}
 	}
 </style>
@@ -124,9 +172,25 @@ const { storageKey } = Astro.props;
 					link.append(img);
 				}
 
-				const title = document.createElement('span');
-				title.textContent = item.title;
-				link.append(title);
+				const details = document.createElement('div');
+				details.setAttribute('data-recent-search-details', '');
+
+				const addText = (attr, text) => {
+					const el = document.createElement('span');
+					el.setAttribute(attr, '');
+					el.textContent = text;
+					details.append(el);
+				};
+
+				addText('data-recent-search-title', item.title);
+				if (typeof item.description === 'string' && item.description) {
+					addText('data-recent-search-description', item.description);
+				}
+				if (typeof item.price === 'string' && item.price) {
+					addText('data-recent-search-price', item.price);
+				}
+
+				link.append(details);
 
 				slider.append(link);
 			});
