@@ -68,6 +68,7 @@ const { title, ogImage } = Astro.props;
 			title='IankDuffy.com RSS Feed'
 			href={new URL('rss.xml', Astro.site)}
 		/>
+		<slot name="head"></slot>
 	</head>
 	<body>
 		<Header />
