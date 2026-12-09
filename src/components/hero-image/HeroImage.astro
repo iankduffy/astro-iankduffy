@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import CSS from './styles.module.scss';
+
+interface Props {
+	src: ImageMetadata | string;
+	alt: string;
+	title?: string;
+	height?: string;
+}
+
+const { src, alt, title, height = '60vh' } = Astro.props;
+---
+
+<section
+	class={CSS.hero}
+	style={`--hero-height: ${height}`}>
+	{
+		typeof src === 'string' ? (
+			<img
+				class={CSS.image}
+				src={src}
+				alt={alt}
+				loading='eager'
+				fetchpriority='high'
+			/>
+		) : (
+			<Image
+				class={CSS.image}
+				src={src}
+				alt={alt}
+				widths={[640, 1024, 1600, 2400]}
+				sizes='100vw'
+				loading='eager'
+				fetchpriority='high'
+			/>
+		)
+	}
+	{
+		(title || Astro.slots.has('default')) && (
+			<div class={CSS.content}>
+				{title && <h1 class={CSS.title}>{title}</h1>}
+				<slot />
+			</div>
+		)
+	}
+</section>

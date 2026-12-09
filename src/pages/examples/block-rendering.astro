@@ -1,0 +1,23 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import RecentSearch from "../../custom-web-components/RecentSearch/RecentSearch.astro";
+import RecentSearchDebugger from "../../custom-web-components/RecentSearch/RecentSearchDebugger.astro";
+import HeroImage from '../../components/hero-image/HeroImage.astro'
+---
+
+
+<Layout title="Basic Image Example">
+    <main>
+        <RecentSearch storageKey="recent-searches" />
+        <RecentSearchDebugger storageKey="recent-searches" />
+        <HeroImage src="https://www.jet2holidays.com/destinations/canary-islands/media_17d2ba534b39507b310c7a2d0a2810f59c73c47d4.jpg?width=1200&format=webply&optimize=medium" alt="Gran Canaria" />
+    </main>
+</Layout>
+
+<style>
+    main {
+        max-width: 1440px;
+        width: 95vw;
+        margin: 0 auto;
+    }
+</style>

@@ -1,0 +1,91 @@
+---
+interface Props {
+	storageKey: string;
+}
+const { storageKey } = Astro.props;
+---
+
+<recent-search-debugger
+	key={storageKey}
+	style='display:flex;gap:var(--spacing-xs);align-items:center;flex-wrap:wrap;margin-top:var(--spacing-sm);'>
+	<button
+		type='button'
+		data-add>Add random item</button
+	>
+	<button
+		type='button'
+		data-clear>Clear</button
+	>
+	<small data-status></small>
+</recent-search-debugger>
+
+<script is:inline>
+	const words = ['Astro', 'Slider', 'Hero', 'Layout', 'Image', 'Grid', 'Theme'];
+	const pick = () => words[Math.floor(Math.random() * words.length)];
+
+	class RecentSearchDebugger extends HTMLElement {
+		connectedCallback() {
+			this.querySelector('[data-add]')?.addEventListener('click', this.add);
+			this.querySelector('[data-clear]')?.addEventListener('click', this.clear);
+			this.updateStatus();
+		}
+
+		disconnectedCallback() {
+			this.querySelector('[data-add]')?.removeEventListener('click', this.add);
+			this.querySelector('[data-clear]')?.removeEventListener(
+				'click',
+				this.clear
+			);
+		}
+
+		get key() {
+			return this.getAttribute('key') ?? '';
+		}
+
+		read() {
+			try {
+				const parsed = JSON.parse(localStorage.getItem(this.key) ?? '[]');
+				return Array.isArray(parsed) ? parsed : [];
+			} catch {
+				return [];
+			}
+		}
+
+		add = () => {
+			if (!this.key) return;
+			const id = Math.random().toString(36).slice(2, 7);
+			const item = {
+				title: `${pick()} ${id}`,
+				url: `/search?q=${id}`,
+				image: `https://picsum.photos/seed/${id}/300/200`,
+			};
+			// Newest first
+			localStorage.setItem(this.key, JSON.stringify([item, ...this.read()]));
+			this.notify();
+		};
+
+		clear = () => {
+			if (!this.key) return;
+			localStorage.removeItem(this.key);
+			this.notify();
+		};
+
+		notify() {
+			window.dispatchEvent(
+				new CustomEvent('recent-search-change', { detail: { key: this.key } })
+			);
+			this.updateStatus();
+		}
+
+		updateStatus() {
+			const status = this.querySelector('[data-status]');
+			if (status) {
+				status.textContent = `${this.key}: ${this.read().length} item(s)`;
+			}
+		}
+	}
+
+	if (!customElements.get('recent-search-debugger')) {
+		customElements.define('recent-search-debugger', RecentSearchDebugger);
+	}
+</script>
