@@ -5,8 +5,6 @@ interface Props {
 const { storageKey } = Astro.props;
 ---
 
-<recent-search-component key={storageKey}></recent-search-component>
-
 <style is:global>
 	recent-search-component {
 		display: block;
@@ -94,7 +92,8 @@ const { storageKey } = Astro.props;
 	}
 </style>
 
-<script is:inline>
+<script blocking="render" async>
+	// await new Promise(res => setTimeout(res, 500))
 	// Only allow http(s) and relative URLs (blocks javascript: etc.)
 	const isSafeUrl = (value) => {
 		if (typeof value !== 'string') return false;
@@ -120,7 +119,7 @@ const { storageKey } = Astro.props;
 	};
 
 	class RecentSearchComponent extends HTMLElement {
-		connectedCallback() {
+		async connectedCallback() {
 			this.render();
 			window.addEventListener('recent-search-change', this.onChange);
 			window.addEventListener('storage', this.onChange);
@@ -150,8 +149,6 @@ const { storageKey } = Astro.props;
 				this.replaceChildren();
 			}
 
-			// Added once rendering is finished, whether or not anything was stored
-			if (!this.id) this.id = 'recent-search-component';
 			this.dataset.hasItems = String(items.length > 0);
 		}
 
@@ -203,3 +200,6 @@ const { storageKey } = Astro.props;
 		customElements.define('recent-search-component', RecentSearchComponent);
 	}
 </script>
+
+<recent-search-component id="recent-search-component" key={storageKey}
+></recent-search-component>

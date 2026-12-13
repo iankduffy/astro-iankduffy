@@ -43,6 +43,12 @@ declare global {
 		'long-animation-frame': PerformanceLongAnimationFrameTiming;
 	}
 
+	namespace astroHTML.JSX {
+		interface ScriptHTMLAttributes {
+			blocking?: 'render' | (string & {});
+		}
+	}
+
 	namespace JSX {
 		interface IntrinsicElements {
 			'custom-lightbox': any;
