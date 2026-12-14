@@ -8,7 +8,8 @@ const expectTag = '<link rel="expect" href="#recent-search-component" blocking="
 
 
 <Layout title="Basic Image Example">
-    <link slot="head" rel="expect" href="#recent-search-component" blocking="render" />
+    <!-- <link slot="head" rel="expect" href="#recent-search-component" blocking="render" /> -->
+    <script slot="head" src="/recent-search.js" blocking="render" async></script>
     <main>
         <RecentSearch storageKey="recent-searches" />
         <RecentSearchDebugger storageKey="recent-searches" />
