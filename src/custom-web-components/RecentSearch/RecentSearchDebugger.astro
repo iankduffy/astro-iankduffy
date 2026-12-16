@@ -59,7 +59,6 @@ const { storageKey } = Astro.props;
 				description: `A short description for ${pick().toLowerCase()} item ${id}.`,
 				price: `£${(Math.random() * 100 + 5).toFixed(2)}`,
 				url: `/search?q=${id}`,
-				image: `https://picsum.photos/seed/${id}/300/200`,
 			};
 			// Newest first
 			localStorage.setItem(this.key, JSON.stringify([item, ...this.read()]));

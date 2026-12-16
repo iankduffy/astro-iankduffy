@@ -1,0 +1,57 @@
+---
+import BasicLayoutSite from "../../../components/basic-layout-site/BasicLayoutSite.astro";
+
+
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width" />
+        <title>Blocking render</title>
+        <script is:inline>
+            // Seed example recent searches (only when none are stored yet)
+            (() => {
+                const key = 'recent-search';
+                try {
+                    const existing = JSON.parse(localStorage.getItem(key) ?? '[]');
+                    if (Array.isArray(existing) && existing.length) return;
+                } catch {}
+
+                const examples = [
+                    ['Wireless Headphones', 'Over-ear Bluetooth headphones with noise cancelling.', '£89.99'],
+                    ['Running Shoes', 'Lightweight trainers with a cushioned sole.', '£64.00'],
+                    ['Stainless Steel Bottle', 'Insulated 750ml bottle that keeps drinks cold for 24 hours.', '£18.50'],
+                    ['Desk Lamp', 'Adjustable LED lamp with three brightness levels.', '£32.00'],
+                    ['Canvas Backpack', 'Water-resistant 20L backpack with a padded laptop sleeve.', '£45.99'],
+                ];
+
+                // No image: the component renders a skeleton placeholder instead
+                const items = examples.map(([title, description, price]) => ({
+                    title,
+                    description,
+                    price,
+                    url: `/search?q=${encodeURIComponent(title.toLowerCase())}`,
+                }));
+
+                localStorage.setItem(key, JSON.stringify(items));
+            })();
+        </script>
+        <script src="/recent-search.js" blocking="render" async></script>
+    </head>
+    <body>
+        <BasicLayoutSite />
+    </body>
+</html>
+
+<style>
+
+    body {
+        margin: 0;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        height: 100vh;
+        height: 100dvh;
+    }
+</style>

@@ -1,3 +1,14 @@
+// Demo only: busy-wait on the main thread so the effect of blocking="render" is
+// obvious. Override with ?delay=<ms> in the page URL (default 1500, 0 disables).
+{
+	const delayParam = new URLSearchParams(window.location.search).get('delay');
+	const delay = delayParam === null ? 1500 : Number(delayParam) || 0;
+	const start = performance.now();
+	for (; performance.now() - start < delay; ) {
+		// spin
+	}
+}
+
 // Only allow http(s) and relative URLs (blocks javascript: etc.)
 const isSafeUrl = (value) => {
 	if (typeof value !== 'string') return false;
@@ -23,7 +34,7 @@ const parseItems = (raw) => {
 };
 
 class RecentSearchComponent extends HTMLElement {
-	async connectedCallback() {
+	connectedCallback() {
 		this.render();
 		window.addEventListener('recent-search-change', this.onChange);
 		window.addEventListener('storage', this.onChange);
@@ -37,13 +48,12 @@ class RecentSearchComponent extends HTMLElement {
 	onChange = (event) => {
 		const changedKey =
 			event instanceof CustomEvent ? event.detail?.key : event.key;
-		// StorageEvent.key is null when storage is cleared entirely
 		if (changedKey == null || changedKey === this.getAttribute('key')) {
 			this.render();
 		}
 	};
 
-	render() {
+	async render() {
 		const key = this.getAttribute('key');
 		const items = key ? parseItems(localStorage.getItem(key)) : [];
 
@@ -71,6 +81,12 @@ class RecentSearchComponent extends HTMLElement {
 				img.alt = '';
 				img.loading = 'lazy';
 				link.append(img);
+			} else {
+				// Skeleton placeholder when there is no image
+				const placeholder = document.createElement('div');
+				placeholder.setAttribute('data-recent-search-image-placeholder', '');
+				placeholder.setAttribute('aria-hidden', 'true');
+				link.append(placeholder);
 			}
 
 			const details = document.createElement('div');
