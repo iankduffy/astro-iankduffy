@@ -3,6 +3,9 @@ import BasicLayoutSite from "../../../components/basic-layout-site/BasicLayoutSi
 export const prerender = false;
 // Cache-busting timestamp for the recent-search script
 const cacheBust = Date.now();
+// Network delay for the script, passed through from the page URL (?delay=ms)
+const delay = Astro.url.searchParams.get('delay') ?? '1000';
+const scriptSrc = `/api/recent-search.js?delay=${encodeURIComponent(delay)}&v=${cacheBust}`;
 ---
 
 <!doctype html>
@@ -39,7 +42,7 @@ const cacheBust = Date.now();
                 localStorage.setItem(key, JSON.stringify(items));
             })();
         </script>
-        <script src={`/recent-search.js?v=${cacheBust}`} blocking="render" defer></script>
+        <script is:inline src={scriptSrc} blocking="render" defer></script>
     </head>
     <body>
         <BasicLayoutSite />

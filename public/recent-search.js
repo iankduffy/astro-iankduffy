@@ -1,14 +1,3 @@
-// Demo only: busy-wait on the main thread so the effect of blocking="render" is
-// obvious. Override with ?delay=<ms> in the page URL (default 1500, 0 disables).
-{
-	const delayParam = new URLSearchParams(window.location.search).get('delay');
-	const delay = delayParam === null ? 800 : Number(delayParam) || 0;
-	const start = performance.now();
-	for (; performance.now() - start < delay; ) {
-		// spin
-	}
-}
-
 // Only allow http(s) and relative URLs (blocks javascript: etc.)
 const isSafeUrl = (value) => {
 	if (typeof value !== 'string') return false;
