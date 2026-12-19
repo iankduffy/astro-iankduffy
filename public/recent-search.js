@@ -64,9 +64,9 @@ class RecentSearchComponent extends HTMLElement {
 		slider.setAttribute('data-recent-search-slider', '');
 
 		items.forEach((item) => {
-			const link = document.createElement('a');
+			const link = document.createElement('div');
 			link.setAttribute('data-recent-search-item', '');
-			link.href = item.url;
+			// link.href = item.url;
 
 			if (item.image && isSafeUrl(item.image)) {
 				const img = document.createElement('img');
@@ -93,6 +93,9 @@ class RecentSearchComponent extends HTMLElement {
 			};
 
 			addText('data-recent-search-title', item.title);
+			if (typeof item.location === 'string' && item.location) {
+				addText('data-recent-search-location', item.location);
+			}
 			if (typeof item.description === 'string' && item.description) {
 				addText('data-recent-search-description', item.description);
 			}

@@ -4,7 +4,7 @@ export const prerender = false;
 // Cache-busting timestamp for the recent-search script
 const cacheBust = Date.now();
 // Network delay for the script, passed through from the page URL (?delay=ms)
-const delay = Astro.url.searchParams.get('delay') ?? '1000';
+const delay = Astro.url.searchParams.get('delay') ?? '500';
 const scriptSrc = `/api/recent-search.js?delay=${encodeURIComponent(delay)}&v=${cacheBust}`;
 ---
 
@@ -15,31 +15,42 @@ const scriptSrc = `/api/recent-search.js?delay=${encodeURIComponent(delay)}&v=${
         <meta name="viewport" content="width=device-width" />
         <title>Blocking render</title>
         <script is:inline>
-            // Seed example recent searches (only when none are stored yet)
+            // Seed example recent searches. Re-seeds once when SEED_VERSION changes,
+            // otherwise keeps whatever is already stored.
             (() => {
                 const key = 'recent-search';
+                const seedKey = 'recent-search-seed';
+                const SEED_VERSION = 'uk-hotels-v1';
                 try {
                     const existing = JSON.parse(localStorage.getItem(key) ?? '[]');
-                    if (Array.isArray(existing) && existing.length) return;
+                    if (
+                        localStorage.getItem(seedKey) === SEED_VERSION &&
+                        Array.isArray(existing) &&
+                        existing.length
+                    ) return;
                 } catch {}
 
+                // Fictional hotels in real UK locations
                 const examples = [
-                    ['Wireless Headphones', 'Over-ear Bluetooth headphones with noise cancelling.', '£89.99'],
-                    ['Running Shoes', 'Lightweight trainers with a cushioned sole.', '£64.00'],
-                    ['Stainless Steel Bottle', 'Insulated 750ml bottle that keeps drinks cold for 24 hours.', '£18.50'],
-                    ['Desk Lamp', 'Adjustable LED lamp with three brightness levels.', '£32.00'],
-                    ['Canvas Backpack', 'Water-resistant 20L backpack with a padded laptop sleeve.', '£45.99'],
+                    ['The Harbour View Hotel', 'Cornwall, St Ives', 'Sea-view rooms a short walk from Porthminster Beach.', 'From £129 / night'],
+                    ['The Old Mill House', 'Lake District, Ambleside', 'Riverside rooms with breakfast and easy fell walks.', 'From £112 / night'],
+                    ['Castle Rock Suites', 'Scotland, Edinburgh', 'Old Town apartments near the Royal Mile.', 'From £145 / night'],
+                    ['The Crescent Townhouse', 'Somerset, Bath', 'Georgian rooms close to the Roman Baths.', 'From £138 / night'],
+                    ['Riverside Lofts', 'London, South Bank', 'Modern lofts with views across the Thames.', 'From £189 / night'],
+                    ['Snowdon Lodge', 'Wales, Betws-y-Coed', 'Cosy rooms at the edge of Eryri National Park.', 'From £95 / night'],
                 ];
 
                 // No image: the component renders a skeleton placeholder instead
-                const items = examples.map(([title, description, price]) => ({
+                const items = examples.map(([title, location, description, price]) => ({
                     title,
+                    location,
                     description,
                     price,
                     url: `/search?q=${encodeURIComponent(title.toLowerCase())}`,
                 }));
 
                 localStorage.setItem(key, JSON.stringify(items));
+                localStorage.setItem(seedKey, SEED_VERSION);
             })();
         </script>
         <script is:inline src={scriptSrc} blocking="render" defer></script>
