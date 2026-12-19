@@ -39,7 +39,7 @@ const cacheBust = Date.now();
                 localStorage.setItem(key, JSON.stringify(items));
             })();
         </script>
-        <script is:inline src={`/recent-search.js?v=${cacheBust}`} defer></script>
+        <script src={`/recent-search.js?v=${cacheBust}`} defer></script>
     </head>
     <body>
         <BasicLayoutSite />
