@@ -60,6 +60,8 @@
         --slate-800: #1e293b;
         --slate-900: #0f172a;
         --slate-950: #020617;
+
+	    font-family: 'Roboto', sans-serif;
     }
 
     .preheader {
@@ -126,10 +128,17 @@
         border-bottom: 1px solid var(--slate-200);
     }
 
+    .page :global(recent-search-component [data-recent-search-heading]) {
+        margin: 0 0 12px;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--slate-900);
+    }
+
     .page :global(recent-search-component [data-recent-search-slider]) {
         display: grid;
         grid-auto-flow: column;
-        grid-auto-columns: min(320px, 85%);
+        grid-auto-columns: min(280px, 75%);
         gap: 16px;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
@@ -139,11 +148,9 @@
 
     .page :global(recent-search-component [data-recent-search-item]) {
         scroll-snap-align: start;
-        display: grid;
-        grid-template-columns: 96px 1fr;
-        min-height: 130px;
+        display: flex;
+        flex-direction: column;
         gap: 12px;
-        align-items: stretch;
         padding: 12px;
         overflow: hidden;
         color: var(--slate-900);
@@ -165,24 +172,20 @@
         outline-offset: 2px;
     }
 
-    .page :global(recent-search-component [data-recent-search-item] img) {
-        display: block;
-        width: 96px;
-        height: 96px;
-        object-fit: cover;
-        border-radius: 6px;
-        background: var(--slate-200);
-    }
-
+    /* Image (or placeholder) on top, full card width */
+    .page :global(recent-search-component [data-recent-search-item] img),
     .page :global(recent-search-component [data-recent-search-image-placeholder]) {
-        width: 96px;
-        height: 96px;
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
         border-radius: 6px;
         background: var(--slate-200);
     }
 
     .page :global(recent-search-component [data-recent-search-details]) {
         display: flex;
+        flex: 1;
         flex-direction: column;
         gap: 4px;
         min-width: 0;
@@ -207,8 +210,25 @@
 
     .page :global(recent-search-component [data-recent-search-price]) {
         font-weight: 700;
-        font-size: 0.875rem;
         color: var(--slate-800);
+    }
+
+    /* Button-styled call to action, pinned to the bottom of the card */
+    .page :global(recent-search-component [data-recent-search-cta]) {
+        display: block;
+        margin-top: auto;
+        padding: 8px 16px;
+        border-radius: 6px;
+        background: var(--slate-800);
+        color: var(--slate-50);
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-align: center;
+        transition: background-color 0.2s ease-in-out;
+    }
+
+    .page :global(recent-search-component [data-recent-search-item]:hover [data-recent-search-cta]) {
+        background: var(--slate-900);
     }
 
     .hero {

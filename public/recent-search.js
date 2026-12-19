@@ -47,7 +47,11 @@ class RecentSearchComponent extends HTMLElement {
 		const items = key ? parseItems(localStorage.getItem(key)) : [];
 
 		if (items.length) {
-			this.replaceChildren(this.buildSlider(items));
+			// Title is only added when there are items, so an empty state shows nothing
+			const title = document.createElement('h2');
+			title.setAttribute('data-recent-search-heading', '');
+			title.textContent = 'Your recent searches';
+			this.replaceChildren(title, this.buildSlider(items));
 		} else {
 			this.replaceChildren();
 		}
@@ -95,6 +99,13 @@ class RecentSearchComponent extends HTMLElement {
 			if (typeof item.price === 'string' && item.price) {
 				addText('data-recent-search-price', item.price);
 			}
+
+			// Styled as a button, but a <span>: the whole card is already a link,
+			// and a <button> can't be nested inside an <a>
+			const cta = document.createElement('span');
+			cta.setAttribute('data-recent-search-cta', '');
+			cta.textContent = 'See more';
+			details.append(cta);
 
 			link.append(details);
 
