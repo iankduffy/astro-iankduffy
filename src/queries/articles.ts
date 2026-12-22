@@ -74,7 +74,7 @@ export const externalArticles: (Pick<
 		isInternal: false,
 		url: 'https://calendar.perfplanet.com/2026/web-personalisation-above-the-fold-without-the-layout-shift-cost/',
 		website: 'Web Performance Calendar',
-	}
+	},
 	{
 		title: 'Tips for making the Performance Panel less overwhelming',
 		articleTags: ['Web Performance'],
