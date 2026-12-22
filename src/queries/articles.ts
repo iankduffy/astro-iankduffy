@@ -68,6 +68,14 @@ export const externalArticles: (Pick<
 	'title' | 'publishedDate' | 'articleTags'
 > & { isInternal: boolean; url: string; website: string })[] = [
 	{
+		title: 'Web Personalisation above the fold without the Layout Shift cost',
+		articleTags: ['Web Performance'],
+		publishedDate: '2026-12-21',
+		isInternal: false,
+		url: 'https://calendar.perfplanet.com/2026/web-personalisation-above-the-fold-without-the-layout-shift-cost/',
+		website: 'Web Performance Calendar',
+	}
+	{
 		title: 'Tips for making the Performance Panel less overwhelming',
 		articleTags: ['Web Performance'],
 		publishedDate: '2025-12-28',
