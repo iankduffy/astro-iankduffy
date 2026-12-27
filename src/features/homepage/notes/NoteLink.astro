@@ -1,0 +1,21 @@
+---
+import { PortableText } from 'astro-portabletext';
+import type { Note } from '../../../queries/notes';
+import CSS from './styles.module.scss';
+
+type Props = Pick<Note, 'slug' | 'title' | 'publishedDate' | 'description' | 'content'> & {
+	delay?: number;
+};
+
+const { slug, title, delay = 0, content } = Astro.props;
+---
+<li
+	class:list={[CSS.note]}
+	style={{ '--delay': `${delay * 5}%` }}>
+	<a
+		href={`/notes/${slug.current}`}
+		class:list={[CSS.noteLink]}>
+		<h3 style={{ textWrap: 'pretty' }}>{title}</h3>
+		<PortableText value={content} />
+	</a>
+</li>

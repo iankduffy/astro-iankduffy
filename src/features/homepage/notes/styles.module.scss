@@ -1,0 +1,64 @@
+@import '../../../styles/_shared/breakpoints.scss';
+
+.notesSection {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-sm);
+	color: var(--brand-900);
+	margin: var(--spacing-lg) auto;
+	max-width: 1400px;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0 20px;
+	@include breakpoint(lg) {
+		padding: 0;
+	}
+
+}
+
+.list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: grid;
+	gap: var(--spacing-sm);
+	grid-template-columns: minmax(0, 1fr);
+	max-width: 1000px;
+}
+
+.note {
+	position: relative;
+	border-radius: var(--spacing-xxs);
+	z-index: 5;
+	&:hover:before {
+		width: 100%;
+	}
+	&:before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0;
+		background: var(--brand-200);
+		width: var(--spacing-xs);
+		transition: width 300ms;
+		height: 100%;
+		z-index: -1;
+	}
+	h3 {
+		margin: 0;
+	}
+}
+
+.noteLink {
+	text-decoration: none;
+	color: var(--brand-900);
+	font-size: 1.2rem;
+	display: flex;
+	flex-direction: column;
+	padding: var(--spacing-md);
+}
+
+.noteDescription {
+	margin: 0 0 var(--spacing-sm);
+	font-size: 1rem;
+}

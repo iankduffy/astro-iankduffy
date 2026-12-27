@@ -1,0 +1,61 @@
+---
+import { PortableText } from "astro-portabletext";
+import Layout from "../../../layouts/Layout.astro";
+import { getAllNotesSlug, getNoteFromSlug } from "../../../queries/notes";
+
+
+export async function getStaticPaths() {
+  const articlesSlugs = await getAllNotesSlug()
+  return articlesSlugs
+}
+
+const { slug } = Astro.params;
+
+const note = await getNoteFromSlug(slug);
+
+if (!note) {
+  return Astro.redirect("/404");
+}
+
+const formattedDate = new Date(note.publishedDate).toLocaleDateString('en-GB', {
+	year: 'numeric',
+	month: 'long',
+	day: 'numeric',
+});
+
+---
+
+<Layout title={`${note.title} | Notes `}  >
+    <main class:list={['notesContainer']}>
+        <article>
+            <header>
+                <h1 class="heading">{note.title}</h1>
+                <time datetime={formattedDate}>{formattedDate}</time>
+            </header>
+            <PortableText value={note.content} />
+        </article>
+        <aside></aside>
+    </main>
+</Layout>
+
+<style lang="scss">
+    @use 'styles/_shared/breakpoints' as bp;
+    :root {
+        --container: min(95vw, 1400px); 
+        --gutter: calc((100vw - var(--container)) / 2);
+    }
+    .notesContainer {
+ 
+        margin: 0 max(20px, var(--gutter));
+
+        @include bp.breakpoint(lg) {
+            gap: var(--spacing-md);
+            display: grid;
+            grid-template-columns: 800px 1fr;
+        }
+    }
+
+    .heading {
+        text-wrap: pretty;
+    }
+</style>

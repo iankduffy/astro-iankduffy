@@ -1,0 +1,30 @@
+---
+import { getLatestNotes } from '../../../queries/notes';
+import NoteLink from './NoteLink.astro';
+import CSS from './styles.module.scss';
+
+interface Props {
+	limit?: number;
+	title?: string;
+}
+
+const { limit = 3, title = 'Latest TIL/Notes' } = Astro.props;
+const notes = await getLatestNotes(limit);
+---
+{
+	notes.length > 0 && (
+		<section
+			class:list={[CSS.notesSection]}
+			aria-labelledby='latest-notes-title'>
+			<h2 id='latest-notes-title'>{title}</h2>
+			<ul class:list={[CSS.list]}>
+				{notes.map((note, index) => (
+					<NoteLink
+						{...note}
+						delay={index}
+					/>
+				))}
+			</ul>
+		</section>
+	)
+}
