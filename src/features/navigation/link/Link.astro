@@ -15,4 +15,4 @@ const isSubPage = section === Astro.url.pathname.split('/')[1];
 const isCurrent = isHomePage || isSubPage;
 ---
 
-<a href={href} class:list={[CSS.link, isCurrent ? CSS.active : null]}>{text}</a>
+<a href={href} class:list={[CSS.link, isCurrent ? CSS.active : null]} aria-current={isCurrent ? 'page': undefined}>{text}</a>
